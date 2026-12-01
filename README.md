@@ -24,11 +24,12 @@ The API listens on `http://localhost:5080`. The UI dev server listens on `http:/
 
 ### Database
 
-`docker compose up db` starts SQL Server 2025 and publishes port 1433. The development login is `sa` / `Dev_password123!`. That password is for this local container only. It is not a production secret, and a real deployment should inject `ConnectionStrings__Default` from a secret store instead of using `sa`.
+From `backend`, `docker compose up db` starts SQL Server 2025 and publishes port 1433. The development login is `sa` / `Dev_password123!`. That password is for this local container only. It is not a production secret, and a real deployment should inject `ConnectionStrings__Default` from a secret store instead of using `sa`.
 
 On Apple Silicon, Docker on this machine emulates amd64 with a hypervisor that crashes the official SQL Server image (`qemu: uncaught target signal 11`). Use the ARM override, which runs Azure SQL Edge. It speaks the same protocol, and the EF Core SQL Server provider and the migrations are unchanged:
 
 ```bash
+cd backend
 docker compose -f docker-compose.yml -f docker-compose.arm.yml up db
 ```
 
@@ -55,6 +56,7 @@ Open `http://localhost:5173`.
 ### Everything in containers
 
 ```bash
+cd backend
 docker compose up --build
 ```
 
@@ -121,7 +123,7 @@ EF translates each of those to SQL. Statuses or priorities with no tickets are f
 backend/src/SupportTickets.Api         ASP.NET Core API, EF Core model, migrations
 backend/tests/SupportTickets.Api.Tests xUnit tests
 frontend                                React UI
-docker-compose.yml             SQL Server 2025, API, and the built UI
+backend/docker-compose.yml             SQL Server 2025, API, and the built UI
 REVIEW.md                      Part 2
 BONUS.md                       Optional LLM note
 ```

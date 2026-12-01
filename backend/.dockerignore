@@ -3,6 +3,5 @@
 **/bin
 **/obj
 **/node_modules
-frontend/dist
 **/.vite
 agent-tools
