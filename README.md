@@ -62,7 +62,7 @@ docker compose up --build
 
 The UI is then at `http://localhost:8080` and the API at `http://localhost:5080`. On Apple Silicon add `-f docker-compose.arm.yml` before `up`.
 
-A host that runs `docker build` from the repository root uses the root `Dockerfile`. That image serves the ticket desk at `/` and the API beside it. Swagger stays at `/swagger`. Set `ConnectionStrings__Default` to the production SQL Server connection string and `Database__ApplyMigrations` to `true`. The process listens on `PORT` when that variable is set, and on 8080 otherwise. Compose still builds the UI from `frontend/Dockerfile`.
+A host that runs `docker build` from the repository root uses the root `Dockerfile`. That image serves the ticket desk at `/` and the API beside it. Swagger stays at `/swagger`. Render has no SQL Server, so this image stores tickets in a SQLite file at `/tmp/support-tickets.db`. That file is cleared when the instance restarts. To use SQL Server instead, set `Database__Provider` to `SqlServer`, `ConnectionStrings__Default` to the server connection string, and `Database__ApplyMigrations` to `true`. The process listens on `PORT` when that variable is set, and on 8080 otherwise. Compose still uses SQL Server and builds the UI from `frontend/Dockerfile`.
 
 ## Tests
 
