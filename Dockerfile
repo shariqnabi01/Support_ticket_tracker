@@ -19,7 +19,7 @@ WORKDIR /app
 COPY --from=build /app/publish .
 COPY --from=web /web/dist ./wwwroot
 ENV Database__Provider=Sqlite
-ENV ConnectionStrings__Default=Data Source=/tmp/support-tickets.db
+ENV ConnectionStrings__Default=DataSource=/tmp/support-tickets.db
 ENV Database__ApplyMigrations=true
 EXPOSE 8080
 ENTRYPOINT ["sh", "-c", "export ASPNETCORE_URLS=http://+:${PORT:-8080}; exec dotnet SupportTickets.Api.dll"]
