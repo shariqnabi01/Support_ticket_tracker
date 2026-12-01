@@ -23,7 +23,7 @@ services:
 
   api:
     build:
-      context: ./backend
+      context: .
       dockerfile: src/SupportTickets.Api/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: Development
@@ -39,7 +39,7 @@ services:
 
   web:
     build:
-      context: ./frontend
+      context: ../frontend
     ports:
       - "8080:80"
     depends_on:
