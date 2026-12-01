@@ -60,6 +60,7 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseCors("frontend");
+app.MapGet("/", () => Results.Redirect("/swagger"));
 app.MapControllers();
 
 await ApplyMigrationsAsync(app);
