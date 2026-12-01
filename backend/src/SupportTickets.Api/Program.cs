@@ -60,8 +60,22 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseCors("frontend");
-app.MapGet("/", () => Results.Redirect("/swagger"));
+
+var indexFile = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html");
+if (File.Exists(indexFile))
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
+else
+{
+    app.MapGet("/", () => Results.Redirect("/swagger"));
+}
+
 app.MapControllers();
+
+if (File.Exists(indexFile))
+    app.MapFallbackToFile("index.html");
 
 await ApplyMigrationsAsync(app);
 app.Run();

@@ -62,7 +62,7 @@ docker compose up --build
 
 The UI is then at `http://localhost:8080` and the API at `http://localhost:5080`. On Apple Silicon add `-f docker-compose.arm.yml` before `up`.
 
-A host that runs `docker build` from the repository root uses the root `Dockerfile`, which publishes the API. Set `ConnectionStrings__Default` to the production SQL Server connection string and `Database__ApplyMigrations` to `true`. The process listens on `PORT` when that variable is set, and on 8080 otherwise. The UI image is still built from `frontend/Dockerfile` with that directory as the build context.
+A host that runs `docker build` from the repository root uses the root `Dockerfile`. That image serves the ticket desk at `/` and the API beside it. Swagger stays at `/swagger`. Set `ConnectionStrings__Default` to the production SQL Server connection string and `Database__ApplyMigrations` to `true`. The process listens on `PORT` when that variable is set, and on 8080 otherwise. Compose still builds the UI from `frontend/Dockerfile`.
 
 ## Tests
 
