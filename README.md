@@ -37,7 +37,7 @@ Wait until the container is healthy (`docker compose ps`). The first start can t
 ### API
 
 ```bash
-dotnet run --project src/SupportTickets.Api
+dotnet run --project backend/src/SupportTickets.Api
 ```
 
 In Development the API applies migrations on startup and retries while SQL Server is still starting. EF command text is logged, so the summary `GROUP BY` is visible in the console.
@@ -63,7 +63,7 @@ The UI is then at `http://localhost:8080` and the API at `http://localhost:5080`
 ## Tests
 
 ```bash
-dotnet test SupportTickets.slnx
+dotnet test backend/SupportTickets.slnx
 cd frontend && npm test
 ```
 
@@ -118,9 +118,9 @@ EF translates each of those to SQL. Statuses or priorities with no tickets are f
 ## Layout
 
 ```
-src/SupportTickets.Api        ASP.NET Core API, EF Core model, migrations
-tests/SupportTickets.Api.Tests xUnit tests
-frontend                       React UI
+backend/src/SupportTickets.Api         ASP.NET Core API, EF Core model, migrations
+backend/tests/SupportTickets.Api.Tests xUnit tests
+frontend                                React UI
 docker-compose.yml             SQL Server 2025, API, and the built UI
 REVIEW.md                      Part 2
 BONUS.md                       Optional LLM note

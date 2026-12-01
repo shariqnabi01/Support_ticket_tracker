@@ -13,7 +13,7 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Test the API
-        run: dotnet test SupportTickets.slnx --configuration Release
+        run: dotnet test backend/SupportTickets.slnx --configuration Release
 
   web:
     runs-on: ubuntu-latest
