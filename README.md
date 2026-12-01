@@ -62,6 +62,8 @@ docker compose up --build
 
 The UI is then at `http://localhost:8080` and the API at `http://localhost:5080`. On Apple Silicon add `-f docker-compose.arm.yml` before `up`.
 
+A host that runs `docker build` from the repository root uses the root `Dockerfile`, which publishes the API. Set `ConnectionStrings__Default` to the production SQL Server connection string and `Database__ApplyMigrations` to `true`. The process listens on `PORT` when that variable is set, and on 8080 otherwise. The UI image is still built from `frontend/Dockerfile` with that directory as the build context.
+
 ## Tests
 
 ```bash
@@ -123,6 +125,7 @@ EF translates each of those to SQL. Statuses or priorities with no tickets are f
 backend/src/SupportTickets.Api         ASP.NET Core API, EF Core model, migrations
 backend/tests/SupportTickets.Api.Tests xUnit tests
 frontend                                React UI
+Dockerfile                     API image for a repository-root Docker build
 backend/docker-compose.yml             SQL Server 2025, API, and the built UI
 REVIEW.md                      Part 2
 BONUS.md                       Optional LLM note
