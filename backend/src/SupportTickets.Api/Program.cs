@@ -35,8 +35,15 @@ builder.Services.AddSwaggerGen(options =>
         options.IncludeXmlComments(xmlPath);
 });
 
+var connectionString = builder.Configuration.GetConnectionString("Default");
+var databaseProvider = builder.Configuration["Database:Provider"];
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+{
+    if (string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase))
+        options.UseSqlite(connectionString);
+    else
+        options.UseSqlServer(connectionString);
+});
 
 var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
     ?? ["http://localhost:5173"];
@@ -85,10 +92,6 @@ static async Task ApplyMigrationsAsync(WebApplication app)
     if (app.Environment.IsEnvironment("Testing"))
         return;
 
-    var apply = app.Configuration.GetValue("Database:ApplyMigrations", app.Environment.IsDevelopment());
-    if (!apply)
-        return;
-
     const int attempts = 15;
     for (var attempt = 1; attempt <= attempts; attempt++)
     {
@@ -96,7 +99,15 @@ static async Task ApplyMigrationsAsync(WebApplication app)
         {
             await using var scope = app.Services.CreateAsyncScope();
             var database = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            if (!database.Database.IsSqlServer())
+            if (database.Database.IsSqlite())
+            {
+                await database.Database.EnsureCreatedAsync();
+                app.Logger.LogInformation("SQLite database is ready.");
+                return;
+            }
+
+            var apply = app.Configuration.GetValue("Database:ApplyMigrations", app.Environment.IsDevelopment());
+            if (!apply || !database.Database.IsSqlServer())
                 return;
 
             await database.Database.MigrateAsync();
