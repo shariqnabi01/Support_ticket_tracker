@@ -37,9 +37,13 @@ builder.Services.AddSwaggerGen(options =>
 
 var connectionString = builder.Configuration.GetConnectionString("Default");
 var databaseProvider = builder.Configuration["Database:Provider"];
+var useSqlite = string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase);
+if (useSqlite)
+    connectionString = SqliteConnectionString(connectionString);
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    if (string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase))
+    if (useSqlite)
         options.UseSqlite(connectionString);
     else
         options.UseSqlServer(connectionString);
@@ -114,7 +118,7 @@ static async Task ApplyMigrationsAsync(WebApplication app)
             app.Logger.LogInformation("Database migrations applied.");
             return;
         }
-        catch (Exception exception) when (attempt < attempts)
+        catch (Exception exception) when (attempt < attempts && exception is not ArgumentException)
         {
             app.Logger.LogWarning(
                 exception,
@@ -123,6 +127,23 @@ static async Task ApplyMigrationsAsync(WebApplication app)
                 attempts);
             await Task.Delay(TimeSpan.FromSeconds(2));
         }
+    }
+}
+
+static string SqliteConnectionString(string? configured)
+{
+    const string fallback = "DataSource=/tmp/support-tickets.db";
+    if (string.IsNullOrWhiteSpace(configured))
+        return fallback;
+
+    try
+    {
+        _ = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(configured);
+        return configured;
+    }
+    catch (ArgumentException)
+    {
+        return fallback;
     }
 }
 
