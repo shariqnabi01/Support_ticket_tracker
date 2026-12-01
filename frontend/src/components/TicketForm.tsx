@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { createTicket } from "../api.ts";
 import type { TicketDraft, TicketPriority } from "../types.ts";
 import { DESCRIPTION_LIMIT, TITLE_LIMIT, validateTicketDraft, type FieldErrors } from "../validation.ts";
@@ -15,7 +15,7 @@ export function TicketForm({ onCreated }: TicketFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateTicketDraft(draft);
     setErrors(nextErrors);
