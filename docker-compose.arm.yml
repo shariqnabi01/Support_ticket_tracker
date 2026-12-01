@@ -1,0 +1,7 @@
+# Apple Silicon fallback. The official SQL Server image is linux/amd64 and
+# segfaults under this machine's emulator. Azure SQL Edge is the ARM build of
+# the same engine, so the EF Core SQL Server provider and the migrations are unchanged.
+services:
+  db:
+    image: mcr.microsoft.com/azure-sql-edge:1.0.7
+    platform: linux/arm64
