@@ -2,6 +2,8 @@
 
 A small ticket tracker for a support queue. Agents can create a ticket, search and filter the list, change status, delete a ticket, and see how the queue splits by status and priority.
 
+Live site: https://support-ticket-tracker-1.onrender.com/
+
 Part 2 of the assessment is in [REVIEW.md](REVIEW.md). The optional LLM note is in [BONUS.md](BONUS.md).
 
 ## Stack
@@ -108,7 +110,7 @@ EF translates each of those to SQL. Statuses or priorities with no tickets are f
 - Page size defaults to 20 and cannot exceed 100.
 - There is no login. The brief lists it as optional, and a half-finished auth flow would be worse than a clear note. I would add it before exposing the API beyond a trusted network.
 - Swagger is on in every environment so the API is easy to explore. A production host should turn it off or put it behind auth.
-- The app was not deployed. There is no Azure subscription in this environment, so there is no live URL.
+- The live site is https://support-ticket-tracker-1.onrender.com/ on Render. That host has no SQL Server, so the image stores tickets in a SQLite file that is cleared when the instance restarts. Docker Compose still uses SQL Server. There is no Azure deployment.
 
 ## With more time
 
